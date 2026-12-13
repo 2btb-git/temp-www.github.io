@@ -15,11 +15,78 @@ body {
     font-family: Tahoma, Verdana, Arial, sans-serif;
     box-sizing: border-box;
 }
-</style>
 
-<style>
+/* 自定义模态框样式：仅第二个弹窗使用 */
+.modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+.modal-mask.show {
+    display: flex;
+}
+.modal-box {
+    background: #fff;
+    color: #222;
+    border-radius: 10px;
+    max-width: 420px;
+    width: 100%;
+    padding: 22px 20px 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    font-size: 15px;
+    line-height: 1.6;
+}
+@media (prefers-color-scheme: dark) {
+    .modal-box {
+        background: #2b2b2b;
+        color: #eee;
+    }
+}
+.modal-message {
+    white-space: pre-line;
+    margin-bottom: 18px;
+}
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+.modal-actions button {
+    font: inherit;
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: 1px solid #888;
+    background: #f2f2f2;
+    color: #222;
+    cursor: pointer;
+}
+.modal-actions button.primary {
+    background: #2f6fed;
+    border-color: #2f6fed;
+    color: #fff;
+}
+.modal-actions button:hover {
+    filter: brightness(0.95);
+}
+@media (prefers-color-scheme: dark) {
+    .modal-actions button {
+        background: #3a3a3a;
+        color: #eee;
+        border-color: #666;
+    }
+    .modal-actions button.primary {
+        background: #4b82ff;
+        border-color: #4b82ff;
+        color: #fff;
+    }
+}
 </style>
-
 
 </head>
 <body>
@@ -28,55 +95,93 @@ body {
 <br><br><br>
 
 <hr>
-<atrong>Contect us: admin@2btb.top | QQ group: 967715628</strong>
+<strong>Contect us: admin@2btb.top | QQ group: 967715628</strong>
 <br><br><br><br><br><hr>
-<small>hosting on <a href="Github">https://github.com/2btb-git/temp-www.github.io/</a></small><br>
+<small>hosting on <a href="https://github.com/2btb-git/temp-www.github.io/">https://github.com/2btb-git/temp-www.github.io/</a></small><br>
 <small>If there is any wrong words please IGNORE them, thanks!</small>
-  
+
+<!-- 自定义确认框：仅第二个弹窗使用 -->
+<div class="modal-mask" id="customConfirmMask">
+    <div class="modal-box" role="dialog" aria-modal="true">
+        <div class="modal-message" id="customConfirmMessage"></div>
+        <div class="modal-actions">
+            <button type="button" id="customConfirmCancel"></button>
+            <button type="button" class="primary" id="customConfirmOk"></button>
+        </div>
+    </div>
+</div>
+
 <script>
 (function () {
-  function ask() {
-    var ok = window.confirm(
-      '是否跳转到 https://gh.2btb.top ？\n\n' +
-      '点击“确定”前往，点击“取消”留在本页。'
-    );
-    if (ok) {
-      // 用 replace 避免用户按返回键又被弹一次；想保留历史记录可改成 location.href
-      window.location.href = 'https://gh.2btb.top';
-    }
-  }
+    var mask = document.getElementById('customConfirmMask');
+    var msgEl = document.getElementById('customConfirmMessage');
+    var okBtn = document.getElementById('customConfirmOk');
+    var cancelBtn = document.getElementById('customConfirmCancel');
+    var currentResolve = null;
 
-  // 等页面先渲染出来再弹，避免白屏时弹窗
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(ask, 300);
-    });
-  } else {
-    setTimeout(ask, 300);
-  }
-})();
-</script>
-<script>
-(function () {
-  function ask() {
-    var ok = window.confirm(
-      '是否跳转到 神秘网址 ？\n\n' +
-      '点击“确定”前往，点击“取消”留在本页。'
-    );
-    if (ok) {
-      // 用 replace 避免用户按返回键又被弹一次；想保留历史记录可改成 location.href
-      window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-    }
-  }
+    // 自定义确认框（返回 Promise<boolean>）
+    function showConfirm(message, okText, cancelText) {
+        return new Promise(function (resolve) {
+            if (currentResolve) {
+                currentResolve(false);
+                currentResolve = null;
+            }
 
-  // 等页面先渲染出来再弹，避免白屏时弹窗
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(ask, 1500);
-    });
-  } else {
-    setTimeout(ask, 1500);
-  }
+            currentResolve = resolve;
+            msgEl.textContent = message;
+            okBtn.textContent = okText;
+            cancelBtn.textContent = cancelText;
+            mask.classList.add('show');
+
+            function cleanup(result) {
+                mask.classList.remove('show');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+                currentResolve = null;
+                resolve(result);
+            }
+
+            okBtn.onclick = function () { cleanup(true); };
+            cancelBtn.onclick = function () { cleanup(false); };
+        });
+    }
+
+    function run() {
+        // 第一个弹窗：原生样式，300ms 后出现
+        setTimeout(function () {
+            var ok = window.confirm(
+                '是否跳转到 https://gh.2btb.top ？\n\n' +
+                '点击“确定”前往，点击“取消”留在本页。'
+            );
+
+            if (ok) {
+                window.location.href = 'https://gh.2btb.top';
+                return;
+            }
+
+            // 第一个弹窗选择“取消”后，再等 1200ms 弹第二个自定义弹窗
+            setTimeout(async function () {
+                var goYouTube = await showConfirm(
+                    '是否打开到 Gift ？\n\n' +
+                    '请务必区分您的所在地区！',
+                    'I\'m an Ammerican!',
+                    '我是中国的！'
+                );
+
+                if (goYouTube) {
+                    window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+                } else {
+                    window.location.href = 'https://gh.2btb.top';
+                }
+            }, 1200);
+        }, 300);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+    } else {
+        run();
+    }
 })();
 </script>
 
