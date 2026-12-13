@@ -105,7 +105,7 @@ body {
     <div class="modal-box" role="dialog" aria-modal="true">
         <div class="modal-message" id="customConfirmMessage"></div>
         <div class="modal-actions">
-            <button type="button" id="customConfirmCancel"></button>
+            <button type="button" class="primary" id="customConfirmOk"></button>
             <button type="button" class="primary" id="customConfirmOk"></button>
         </div>
     </div>
@@ -162,7 +162,7 @@ body {
             // 第一个弹窗选择“取消”后，再等 1200ms 弹第二个自定义弹窗
             setTimeout(async function () {
                 var goYouTube = await showConfirm(
-                    '是否打开到 Gift ？\n\n' +
+                    '是否打开 \/\/Gift\/\/ ？\n\n' +
                     '请务必区分您的所在地区！',
                     'I\'m an Ammerican!',
                     '我是中国的！'
@@ -171,7 +171,7 @@ body {
                 if (goYouTube) {
                     window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
                 } else {
-                    window.location.href = 'https://gh.2btb.top';
+                    window.location.href = 'https://www.bilibili.com/video/BV1GJ411x7h7/';
                 }
             }, 1200);
         }, 300);
