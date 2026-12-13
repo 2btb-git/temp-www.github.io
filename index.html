@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sorry!</title>
+
+<style>
+html { color-scheme: dark light; }
+body {
+    width: 50em;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    box-sizing: border-box;
+}
+</style>
+
+<style>
+</style>
+
+
+</head>
+<body>
+<h1>Welcome to the 2BTB TEMP WWW page!!!</h1>
+
+<br><br><br>
+
+<hr>
+<atrong>Contect us: admin@2btb.top | QQ group: 967715628</strong>
+<br><br><br><br><br><hr>
+<small>hosting on <a href="Github">https://github.com/2btb-git/temp-www.github.io/</a></small><br>
+<small>If there is any wrong words please IGNORE them, thanks!</small>
+  
+<script>
+(function () {
+  function ask() {
+    var ok = window.confirm(
+      '是否跳转到 https://gh.2btb.top ？\n\n' +
+      '点击“确定”前往，点击“取消”留在本页。'
+    );
+    if (ok) {
+      // 用 replace 避免用户按返回键又被弹一次；想保留历史记录可改成 location.href
+      window.location.href = 'https://gh.2btb.top';
+    }
+  }
+
+  // 等页面先渲染出来再弹，避免白屏时弹窗
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(ask, 300);
+    });
+  } else {
+    setTimeout(ask, 300);
+  }
+})();
+</script>
+<script>
+(function () {
+  function ask() {
+    var ok = window.confirm(
+      '是否跳转到 神秘网址 ？\n\n' +
+      '点击“确定”前往，点击“取消”留在本页。'
+    );
+    if (ok) {
+      // 用 replace 避免用户按返回键又被弹一次；想保留历史记录可改成 location.href
+      window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+    }
+  }
+
+  // 等页面先渲染出来再弹，避免白屏时弹窗
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(ask, 1500);
+    });
+  } else {
+    setTimeout(ask, 1500);
+  }
+})();
+</script>
+
+</body>
+</html>
